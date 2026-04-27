@@ -1,0 +1,37 @@
+# Configuration for Traffic Accident Prediction System
+
+model:
+  path: "models/accident_lstm_model.keras"
+  scaler_path: "models/scaler.joblib"
+  smote_path: "models/smote.joblib"
+  
+data:
+  raw_path: "data/raw/accidents.csv"
+  processed_path: "data/processed/accidents_processed.csv"
+  train_size: 0.8
+  val_size: 0.1
+  test_size: 0.1
+  random_state: 42
+  
+api:
+  host: "0.0.0.0"
+  port: 8000
+  
+streamlit:
+  port: 8501
+  
+training:
+  epochs: 50
+  batch_size: 32
+  lstm_units: 64
+  dropout: 0.2
+  learning_rate: 0.001
+  
+features:
+  categorical: ["location", "day", "weather", "traffic_density"]
+  numerical: ["hour"]
+  
+risk_levels:
+  low: [0, 0.3]
+  medium: [0.3, 0.7]
+  high: [0.7, 1.0]
